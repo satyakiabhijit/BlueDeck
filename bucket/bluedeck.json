@@ -1,0 +1,23 @@
+{
+    "version": "1.1.2",
+    "description": "BlueDeck - Battery levels of your wireless mouse, headset, keyboard and controller on the Windows taskbar.",
+    "homepage": "",
+    "license": "GPL-3.0-only",
+    "notes": [
+        "Settings are kept in the registry (HKCU\\Software\\WirelessBattery), so they survive updates.",
+        "Update with: scoop update bluedeck. The app's own updater defers to Scoop."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "",
+            "hash": ""
+        }
+    },
+    "bin": "BlueDeck.exe",
+    "shortcuts": [
+        [
+            "BlueDeck.exe",
+            "BlueDeck"
+        ]
+    ]
+}
