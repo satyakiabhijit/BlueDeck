@@ -18,12 +18,12 @@ Col Mix(Col a, Col b, float t);
 inline COLORREF Ref(Col c) { return RGB((c >> 16) & 255, (c >> 8) & 255, c & 255); }
 
 // ---- the styles ----
-enum Style : int { kClassic = 0, kPixel = 1, kXmas = 2, kStyleCount = 3 };
+enum Style : int { kClassic = 0, kPixel = 1, kXmas = 2, kGlass = 3, kStyleCount = 4 };
 
 struct Tok {
     Col page, bar, cap, card, win, well, panel, fg, sub, off, track, line, acc, sky, skyBg, good, warn, bad, badBg, btn, pri,
         priFg, field, sel, wall, goodF, skyF, warnF, badF;  // ...F: the shade for fills; the plain one is for text
-    bool dark, flat;                                        // flat: no edges or shadows (Pixel, Christmas)
+    bool dark, flat, glass;                                // flat: no edges or shadows; glass: Apple-style frosted glass
 };
 const Tok& Tokens(int style, bool dark);  // Pixel and Christmas have one look for both themes
 

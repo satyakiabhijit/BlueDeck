@@ -2794,7 +2794,7 @@ void OnHeadsetSettingResult(hsc::ApplyResult* r) {
 
 void ApplyStyle(int style) {
     g_style = style;
-    kui::WindowsIcons(g_windowsIcons && style == kui::kClassic);  // the other styles have their own
+    kui::WindowsIcons(g_windowsIcons && (style == kui::kClassic || style == kui::kGlass));  // the other styles have their own
     widget::SetLook(style);
     kwin::SetStyle(style);
     dashboard::Restyle();
@@ -3145,14 +3145,14 @@ settings_window::Content LookPage() {
                                       T(L"On the bar of the MyDockFinder app, which gives Windows a Mac-like dock")));
     Row style;
     style.kind = Row::Segments;
-    const wchar_t* styles[] = { T(L"Classic"), T(L"Pixel"), T(L"Christmas") };
+    const wchar_t* styles[] = { T(L"Classic"), T(L"Pixel"), T(L"Christmas"), T(L"Glass") };
     for (int i = 0; i < kui::kStyleCount; i++) style.options.push_back({ styles[i], g_style == i, [i] { SetStyle(i); } });
     Row icons;
-    icons.kind = Row::Segments, icons.label = T(L"Device icons"), icons.enabled = g_style == kui::kClassic;
+    icons.kind = Row::Segments, icons.label = T(L"Device icons"), icons.enabled = g_style == kui::kClassic || g_style == kui::kGlass;
     icons.options = { { T(L"New"), !g_windowsIcons, [] { SetWindowsIcons(false); } }, { L"Windows", g_windowsIcons, [] { SetWindowsIcons(true); } } };
     icons.note = T(L"Windows: the symbols from before");
     Row size;
-    size.kind = Row::Segments, size.label = T(L"Size on the taskbar"), size.enabled = strip && g_style == kui::kClassic;
+    size.kind = Row::Segments, size.label = T(L"Size on the taskbar"), size.enabled = strip && (g_style == kui::kClassic || g_style == kui::kGlass);
     size.options = { { T(L"Normal"), !g_smallStrip, [] { SetSmallStrip(false); } }, { T(L"Small"), g_smallStrip, [] { SetSmallStrip(true); } } };
     size.note = T(L"Small: as in version 1.1.4");
     c.left = { std::move(mode), { T(L"Style"), { style, icons, size }, L"" },
@@ -4493,7 +4493,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR cmdLine, int) {
     widget::SetCardChart(g_hoverChart);
     g_style = kui::LoadStyle(L"BlueDeckStyle");
     g_windowsIcons = LoadBoolSetting(L"WindowsDeviceIcons", true);
-    kui::WindowsIcons(g_windowsIcons && g_style == kui::kClassic);
+    kui::WindowsIcons(g_windowsIcons && (g_style == kui::kClassic || g_style == kui::kGlass));
     widget::SetLook(g_style);
     kwin::SetStyle(g_style);
     g_trackSince = LoadTrackSince();

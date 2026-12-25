@@ -610,6 +610,7 @@ BlueDeck is free =
 Card = 
 Case = 
 Christmas = 
+Glass = 
 Colours = 
 Data = 
 Device icons = 

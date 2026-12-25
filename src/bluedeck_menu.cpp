@@ -57,7 +57,7 @@ int g_waitLevel = -1, g_waitRow = -1;  // a row the mouse rests on, about to ope
 ULONGLONG g_waitAt = 0, g_sceneAt = 0;
 POINT g_lastMouse{};
 
-bool Pixel() { return g_menu->style != kui::kClassic; }
+bool Pixel() { return g_menu->style == kui::kPixel || g_menu->style == kui::kXmas; }
 const Tok& Look() { return kui::Tokens(g_menu->style, g_menu->dark); }
 
 std::wstring Plain(const wchar_t* s) {  // without the & marks of a Windows menu

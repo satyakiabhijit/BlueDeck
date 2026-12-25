@@ -56,7 +56,7 @@ protected:
     float mx = -1, my = -1;            // the mouse, design px
     std::wstring title;
     const kui::Tok& t() const { return kui::Tokens(style, dark); }
-    bool pixel() const { return style != kui::kClassic; }
+    bool pixel() const { return style == kui::kPixel || style == kui::kXmas; }
 
     virtual void Paint(kui::Canvas& c) = 0;
     virtual void Click(int) {}
@@ -115,7 +115,7 @@ private:
     std::vector<Target> targets_;
     std::map<int, Moving> scenes_;
     kui::Canvas* cv_ = nullptr;
-    bool dirty_ = true, app_ = false, keys_ = false, over_ = false;
+    bool dirty_ = true, app_ = false, keys_ = false, over_ = false, glassActive_ = false;
     int result_ = 0;
     gear::Cfg banner_;
     float bannerH_ = 0, minW_ = 0, minH_ = 0, from_ = 0, to_ = 0;

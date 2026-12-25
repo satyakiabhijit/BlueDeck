@@ -30,29 +30,39 @@ const Tok& Tokens(int style, bool dark) {
     static const Tok classicDark = {
         X(0x0f0f11), X(0x18181b), X(0x27272a), X(0x1f1f23), X(0x18181b), X(0x18181b), X(0x1f1f23), X(0xfafafa), X(0xa1a1aa), X(0x8a8a94),
         X(0x3f3f46), X(0x2e2e33), X(0xfb923c), X(0x38bdf8), XA(0x38bdf8, 0.14f), X(0x34d399), X(0xfbbf24), X(0xf87171), XA(0xf87171, 0.14f),
-        X(0x2c2c31), X(0xfafafa), X(0x18181b), X(0x141416), X(0x2c2c31), X(0x26262b), X(0x34d399), X(0x38bdf8), X(0xfbbf24), X(0xf87171), true, false };
+        X(0x2c2c31), X(0xfafafa), X(0x18181b), X(0x141416), X(0x2c2c31), X(0x26262b), X(0x34d399), X(0x38bdf8), X(0xfbbf24), X(0xf87171), true, false, false };
     static const Tok classicLight = {
         X(0xe9ebef), X(0xeceef1), X(0xffffff), X(0xffffff), X(0xf4f4f6), X(0xf4f4f5), X(0xffffff), X(0x18181b), X(0x5f5f68), X(0x6b6b75),
         X(0xdcdce2), X(0xe6e6ea), X(0xb4470b), X(0x0272ad), XA(0x0272ad, 0.10f), X(0x0b7a55), X(0xa34a07), X(0xcf2222), XA(0xcf2222, 0.09f),
-        X(0xececf0), X(0x18181b), X(0xffffff), X(0xffffff), X(0xececf0), X(0xd5d9e0), X(0x10b981), X(0x0ea5e9), X(0xf59e0b), X(0xef4444), false, false };
+        X(0xececf0), X(0x18181b), X(0xffffff), X(0xffffff), X(0xececf0), X(0xd5d9e0), X(0x10b981), X(0x0ea5e9), X(0xf59e0b), X(0xef4444), false, false, false };
     static const Tok pixel = {
         X(0x0f0f11), X(0x141416), X(0x15161b), X(0x15161b), X(0x15161b), X(0x0f1014), X(0x20222a), X(0xf3f1ea), X(0xb0aea8), X(0x97959e),
         X(0x343741), X(0x2a2c34), X(0xfacc15), X(0x38bdf8), XA(0x38bdf8, 0.15f), X(0x4ade80), X(0xfacc15), X(0xff8a6a), XA(0xff7a45, 0.16f),
-        X(0x2a2c34), X(0xf3f1ea), X(0x15161b), X(0x0f1014), X(0x2a2c34), X(0x2b3b63), X(0x4ade80), X(0x38bdf8), X(0xfacc15), X(0xff7a45), true, true };
+        X(0x2a2c34), X(0xf3f1ea), X(0x15161b), X(0x0f1014), X(0x2a2c34), X(0x2b3b63), X(0x4ade80), X(0x38bdf8), X(0xfacc15), X(0xff7a45), true, true, false };
     static const Tok xmas = {
         X(0x0e1712), X(0x0a110d), X(0x13201a), X(0x13201a), X(0x13201a), X(0x0c1611), X(0x1a2a21), X(0xfff8ef), X(0xb3c2b8), X(0x94a89b),
         X(0x2c4035), X(0x24342b), X(0xf6c945), X(0xf6c945), XA(0xf6c945, 0.14f), X(0x5fd07d), X(0xf6c945), X(0xff7a70), XA(0xff5a4f, 0.16f),
-        X(0x24382d), X(0xf6c945), X(0x13201a), X(0x0c1611), X(0x24382d), X(0x1f3a2c), X(0x2fa84f), X(0xf6c945), X(0xf6c945), X(0xe23b3b), true, true };
-    return style == kPixel ? pixel : style == kXmas ? xmas : dark ? classicDark : classicLight;
+        X(0x24382d), X(0xf6c945), X(0x13201a), X(0x0c1611), X(0x24382d), X(0x1f3a2c), X(0x2fa84f), X(0xf6c945), X(0xf6c945), X(0xe23b3b), true, true, false };
+    static const Tok glassDark = {
+        XA(0x0b1220, 0.56f), XA(0x0f172a, 0.45f), XA(0xffffff, 0.09f), XA(0xffffff, 0.08f), XA(0x0b1220, 0.68f), XA(0x000000, 0.24f), XA(0xffffff, 0.12f),
+        X(0xf8fafc), X(0xcbd5e1), X(0x94a3b8), XA(0xffffff, 0.20f), XA(0xffffff, 0.14f), X(0x38bdf8), X(0x0a84ff), XA(0x0a84ff, 0.22f),
+        X(0x30d158), X(0xffd60a), X(0xff453a), XA(0xff453a, 0.18f), XA(0xffffff, 0.13f), X(0x0a84ff), X(0xffffff), XA(0x000000, 0.30f),
+        XA(0xffffff, 0.16f), XA(0xffffff, 0.10f), X(0x30d158), X(0x0a84ff), X(0xffd60a), X(0xff453a), true, false, true };
+    static const Tok glassLight = {
+        XA(0xf2f6fc, 0.62f), XA(0xf8fafc, 0.52f), XA(0xffffff, 0.66f), XA(0xffffff, 0.56f), XA(0xf4f7fc, 0.76f), XA(0x0f172a, 0.05f), XA(0xffffff, 0.74f),
+        X(0x0f172a), X(0x475569), X(0x64748b), XA(0x0f172a, 0.14f), XA(0x0f172a, 0.10f), X(0x007aff), X(0x007aff), XA(0x007aff, 0.13f),
+        X(0x28cd41), X(0xff9f0a), X(0xff3b30), XA(0xff3b30, 0.12f), XA(0xffffff, 0.66f), X(0x007aff), X(0xffffff), XA(0xffffff, 0.80f),
+        XA(0x007aff, 0.14f), XA(0x0f172a, 0.08f), X(0x28cd41), X(0x007aff), X(0xff9f0a), X(0xff3b30), false, false, true };
+    return style == kPixel ? pixel : style == kXmas ? xmas : style == kGlass ? (dark ? glassDark : glassLight) : dark ? classicDark : classicLight;
 }
 
 int LoadStyle(const wchar_t* name) {
-    DWORD v = 0, size = sizeof(v);
+    DWORD v = kGlass, size = sizeof(v);
     if (RegGetValueW(HKEY_CURRENT_USER, kKey, name, RRF_RT_REG_DWORD, nullptr, &v, &size) != ERROR_SUCCESS) {
         size = sizeof(v);
-        if (RegGetValueW(HKEY_CURRENT_USER, kKey, L"WidgetsStyle", RRF_RT_REG_DWORD, nullptr, &v, &size) != ERROR_SUCCESS) v = 0;
+        if (RegGetValueW(HKEY_CURRENT_USER, kKey, L"WidgetsStyle", RRF_RT_REG_DWORD, nullptr, &v, &size) != ERROR_SUCCESS) v = kGlass;
     }
-    return v < kStyleCount ? (int)v : 0;
+    return v < kStyleCount ? (int)v : kGlass;
 }
 
 void SaveStyle(const wchar_t* name, int style) {
@@ -616,20 +626,22 @@ void Canvas::Card(float x, float y, float bw, float bh, float r, const Tok& t, C
     if (!t.flat) {
         if (floating) Shadow(x, y, bw, bh, r, 24, 12, t.dark ? XA(0, 0.5f) : XA(0, 0.13f));
         else if (!t.dark) Shadow(x, y, bw, bh, r, 5, 1.5f, XA(0, 0.05f));
-        Box(x - one, y - one, bw + 2 * one, bh + 2 * one, r + one, XA(0, t.dark ? 0.5f : 0.06f));
+        Box(x - one, y - one, bw + 2 * one, bh + 2 * one, r + one,
+            t.glass ? XA(0xffffff, t.dark ? 0.16f : 0.72f) : XA(0, t.dark ? 0.5f : 0.06f));
     }
     Box(x, y, bw, bh, r, fill);
-    if (!t.flat && t.dark) {  // light along the top edge
+    if (!t.flat && (t.dark || t.glass)) {  // specular light along the top edge
         const float half = std::min(r, bh / 2);
         const RECT was = clip_;
         clip_.bottom = std::min<LONG>(clip_.bottom, P(y + half));
         const float m = mirror, X0 = m > 0 ? m - x - bw : x;
         const int l = P(X0), tp = P(y), rr = P(X0 + bw), b = P(y + bh);
+        const float spec = t.glass ? (t.dark ? 0.22f : 0.85f) : 0.06f;
         for (int yy = std::max<int>(tp, clip_.top); yy < clip_.bottom; ++yy)
             for (int xx = std::max<int>(l, clip_.left); xx < std::min<int>(rr, clip_.right); ++xx) {
                 const float in = Clamp(0.5f - Dist(xx + 0.5f, yy + 0.5f, (float)l, (float)tp, (float)rr, (float)b, r * k), 0, 1),
                             low = Clamp(0.5f - Dist(xx + 0.5f, yy - 0.5f, (float)l, (float)tp, (float)rr, (float)b, r * k), 0, 1);
-                if (in > low) Over(px[(size_t)yy * w + xx], 0xFFFFFFFFu, (std::uint32_t)(255 * 0.06f * (in - low)));
+                if (in > low) Over(px[(size_t)yy * w + xx], 0xFFFFFFFFu, (std::uint32_t)(255 * spec * (in - low)));
             }
         clip_ = was;
     }

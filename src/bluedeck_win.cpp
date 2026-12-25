@@ -185,7 +185,10 @@ bool Window::Open(HWND owner, const std::wstring& name, float w, float h, bool a
     DwmSetWindowAttribute(wnd, 33, &round, sizeof(round));
     const BOOL d = dark || pixel();
     DwmSetWindowAttribute(wnd, 20, &d, sizeof(d));
-    const MARGINS m{ 0, 0, 0, 1 };  // keeps the window's shadow
+    DWORD backdrop = (style == kui::kGlass) ? 3u : 1u;  // DWMSBT_TRANSIENTWINDOW (Acrylic) : DWMSBT_NONE
+    glassActive_ = (style == kui::kGlass) && SUCCEEDED(DwmSetWindowAttribute(wnd, 38, &backdrop, sizeof(backdrop)));
+    if (style != kui::kGlass) DwmSetWindowAttribute(wnd, 38, &backdrop, sizeof(backdrop));
+    const MARGINS m = glassActive_ ? MARGINS{ -1, -1, -1, -1 } : MARGINS{ 0, 0, 0, 1 };
     DwmExtendFrameIntoClientArea(wnd, &m);
     const int cw = (int)std::lround(W * k), ch = (int)std::lround(H * k);
     SetWindowPos(wnd, nullptr, a.left + (a.right - a.left - cw) / 2, a.top + std::max<int>(0, (a.bottom - a.top - ch) / 2), cw, ch, SWP_NOZORDER | SWP_NOACTIVATE | SWP_FRAMECHANGED);
@@ -247,6 +250,15 @@ void Window::Restyle() {
     banner_.xmas = style == kui::kXmas;
     scenes_.clear();
     Fonts();
+    if (wnd) {
+        const BOOL d = dark || pixel();
+        DwmSetWindowAttribute(wnd, 20, &d, sizeof(d));
+        DWORD backdrop = (style == kui::kGlass) ? 3u : 1u;
+        glassActive_ = (style == kui::kGlass) && SUCCEEDED(DwmSetWindowAttribute(wnd, 38, &backdrop, sizeof(backdrop)));
+        if (style != kui::kGlass) DwmSetWindowAttribute(wnd, 38, &backdrop, sizeof(backdrop));
+        const MARGINS m = glassActive_ ? MARGINS{ -1, -1, -1, -1 } : MARGINS{ 0, 0, 0, 1 };
+        DwmExtendFrameIntoClientArea(wnd, &m);
+    }
     if (H * k != 0 && wnd) SetWindowPos(wnd, nullptr, 0, 0, (int)std::lround(W * k), (int)std::lround(H * k), SWP_NOMOVE | SWP_NOZORDER | SWP_NOACTIVATE);
     Repaint();
 }
@@ -440,7 +452,7 @@ void Window::Draw() {
     targets_.clear();
     from_ = to_ = 0;
     for (auto& [key, m] : scenes_) m.seen = false;
-    c.Clear(t().win);
+    c.Clear(t().glass && !glassActive_ ? kui::Mix(dark ? kui::X(0x0b1220) : kui::X(0xeef4fb), t().win, 0.85f) : t().win);
     if (bannerH_ > 0) Scene(c, -1, 0, 0, 1, banner_);
     if (!bare) {
         static HICON icon = (HICON)LoadImageW(GetModuleHandleW(nullptr), MAKEINTRESOURCEW(1), IMAGE_ICON, 256, 256, 0);
@@ -584,7 +596,13 @@ LRESULT Window::On(UINT msg, WPARAM wp, LPARAM lp) {
             PAINTSTRUCT ps;
             HDC dc = BeginPaint(wnd, &ps);
             if (dirty_ || !cv_) Draw();
-            cv_->Blit(dc, 0, 0);
+            if (glassActive_) {
+                FillRect(dc, &ps.rcPaint, (HBRUSH)GetStockObject(BLACK_BRUSH));
+                const BLENDFUNCTION bf{ AC_SRC_OVER, 0, 255, AC_SRC_ALPHA };
+                GdiAlphaBlend(dc, 0, 0, cv_->w, cv_->h, cv_->dc, 0, 0, cv_->w, cv_->h, bf);
+            } else {
+                cv_->Blit(dc, 0, 0);
+            }
             EndPaint(wnd, &ps);
             return 0;
         }
